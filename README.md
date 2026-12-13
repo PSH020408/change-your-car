@@ -23,6 +23,20 @@
 
 ---
 
+## How it was built: problem → idea → result → feedback
+
+**Idea → design → build → feedback → revise.** A one-table summary; the sections below give the detail.
+
+| Problem I saw | Idea and approach | What the result showed | What I changed next |
+| --- | --- | --- | --- |
+| Public telemetry has no team setup values, so setup effects cannot be learned from data | Split the question: setup → physics solver fitted to each lap's speed trace; conditions → LightGBM quantile models | Every headline traces back to separate contributions and circuit segments | Show the real trace plus the predicted change, not the solver's absolute trace |
+| The first physics layer showed an effect but said nothing about accuracy | Replace it with a fitted point-mass solver and evaluate on 552 laps across 25 circuits with six gates | Median error 0.59 s per lap; three of six gates failed | Kept the failed gates on record: a useful difference and a faithful absolute trace are separate claims |
+| A qualifying-based prediction was about 3.1 s too fast for race laps | Back-test qualifying against race laps and measure the offset | MAE 1.21 s after a 3.0 s correction, but the interval covered only 4% of laps | Treat race uncertainty as its own evaluation, still open |
+| A retrain with more features improved segment MAE (0.062 → 0.059 s) | Accept a model only on the lap-level number the user sees | Lap MAE got worse (0.474 → 0.478 s) | Did not register the new model |
+| A data fix (blank driver names) came back through a new strategy reader | Route every reader through the same mapping; bound tyre controls by observed stints | Defect removed | Data rules get one shared entry point |
+
+Details: [ROADMAP.md](ROADMAP.md) · [docs/DEFECTS.md](docs/DEFECTS.md)
+
 ## What it does
 
 1. **Docking.** Choose season → event → session (qualifying or race) → driver → lap. The
